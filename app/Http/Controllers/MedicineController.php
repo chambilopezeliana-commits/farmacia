@@ -116,7 +116,7 @@ class MedicineController extends Controller
      */
     private function validatedData(Request $request, ?Medicine $medicine = null): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'sku' => [
                 'required',
                 'string',
@@ -131,7 +131,12 @@ class MedicineController extends Controller
             'expiration_date' => ['nullable', 'date'],
             'requires_prescription' => ['boolean'],
             'active' => ['boolean'],
-            'category_id' => ['required', 'exists:categories,id'],
+            'category_id' => ['required', Rule::exists('categories', 'id')->where(fn ($query) => $query->where('active', true))],
         ]);
+
+        $data['requires_prescription'] = $request->boolean('requires_prescription');
+        $data['active'] = $request->boolean('active', true);
+
+        return $data;
     }
 }

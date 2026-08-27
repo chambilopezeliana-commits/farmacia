@@ -19,9 +19,10 @@ class DatabaseSeeder extends Seeder
     {
         $now = now();
 
-        $user = User::updateOrCreate(['email' => 'test@example.com'], [
-            'name' => 'Test User',
-            'password' => Hash::make('password'),
+        $user = User::updateOrCreate(['email' => 'liana@.com'], [
+            'name' => 'Liana',
+            'email_verified_at' => now(),
+            'password' => Hash::make('12345678'),
         ]);
 
         DB::table('categories')->upsert([
