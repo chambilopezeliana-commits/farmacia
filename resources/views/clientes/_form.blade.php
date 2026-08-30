@@ -1,0 +1,8 @@
+<div class="grid gap-5 sm:grid-cols-2">
+    <div><x-input-label for="nombre" :value="__('Nombre completo *')" /><x-text-input id="nombre" name="nombre" class="mt-1 block w-full" :value="old('nombre', $cliente?->nombre)" required autofocus /><x-input-error :messages="$errors->get('nombre')" class="mt-2" /></div>
+    <div><x-input-label for="documento" :value="__('Documento / Cédula')" /><x-text-input id="documento" name="documento" class="mt-1 block w-full" :value="old('documento', $cliente?->documento)" placeholder="00000000" /><x-input-error :messages="$errors->get('documento')" class="mt-2" /></div>
+    <div><x-input-label for="email" :value="__('Email')" /><x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $cliente?->email)" /><x-input-error :messages="$errors->get('email')" class="mt-2" /></div>
+    <div><x-input-label for="telefono" :value="__('Teléfono')" /><x-text-input id="telefono" name="telefono" class="mt-1 block w-full" :value="old('telefono', $cliente?->telefono)" /><x-input-error :messages="$errors->get('telefono')" class="mt-2" /></div>
+    <label class="inline-flex items-center gap-2"><input type="checkbox" name="activo" value="1" @checked(old('activo', $cliente?->activo ?? true)) class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"><span class="text-sm text-slate-700">{{ __('Cliente activo') }}</span></label>
+</div>
+<div class="mt-6 flex justify-end gap-3"><a href="{{ route('clientes.index') }}" class="rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">{{ __('Cancelar') }}</a><x-primary-button>{{ __('Guardar cliente') }}</x-primary-button></div>

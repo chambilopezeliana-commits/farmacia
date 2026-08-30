@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Medicine;
+use App\Services\InventoryStockService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class MedicineController extends Controller
@@ -53,8 +56,18 @@ class MedicineController extends Controller
     {
         $medicine = Medicine::create($this->validatedData($request));
 
+        if ($medicine->stock > 0 && $medicine->batches()->count() === 0) {
+            InventoryStockService::registerEntry($medicine, [
+                'quantity' => $medicine->stock,
+                'batch_number' => 'INICIAL-'.$medicine->sku,
+                'expiration_date' => $medicine->expiration_date,
+                'reason' => 'recepcion',
+                'notes' => 'Stock inicial registrado al crear el medicamento',
+            ], $request->user());
+        }
+
         return redirect()
-            ->route('medicines.index')
+            ->route('medicamentos.index')
             ->with('success', "Medicamento {$medicine->name} creado correctamente.");
     }
 
@@ -63,7 +76,12 @@ class MedicineController extends Controller
      */
     public function show(Medicine $medicine)
     {
-        $medicine->load(['category', 'saleItems.sale']);
+        $medicine->load([
+            'category',
+            'saleItems.sale',
+            'batches',
+            'inventoryMovements' => fn ($query) => $query->with('user:id,name')->limit(10),
+        ]);
 
         return view('medicines.show', compact('medicine'));
     }
@@ -86,10 +104,32 @@ class MedicineController extends Controller
      */
     public function update(Request $request, Medicine $medicine)
     {
-        $medicine->update($this->validatedData($request, $medicine));
+        $validated = $this->validatedData($request, $medicine);
+
+        if (array_key_exists('stock', $validated) && (int) $validated['stock'] !== (int) $medicine->stock) {
+            $diff = (int) $validated['stock'] - (int) $medicine->stock;
+
+            if ($diff > 0) {
+                InventoryStockService::registerEntry($medicine, [
+                    'quantity' => $diff,
+                    'reason' => 'ajuste',
+                    'notes' => 'Ajuste manual de stock desde la ficha del medicamento',
+                ], $request->user());
+            } else {
+                InventoryStockService::registerExit(
+                    $medicine,
+                    abs($diff),
+                    $request->user(),
+                    'ajuste',
+                    'Ajuste manual de stock desde la ficha del medicamento',
+                );
+            }
+        }
+
+        $medicine->update($validated);
 
         return redirect()
-            ->route('medicines.index')
+            ->route('medicamentos.index')
             ->with('success', "Medicamento {$medicine->name} actualizado correctamente.");
     }
 
@@ -100,14 +140,14 @@ class MedicineController extends Controller
     {
         if ($medicine->saleItems()->exists()) {
             return redirect()
-                ->route('medicines.index')
+                ->route('medicamentos.index')
                 ->with('error', 'No se puede eliminar un medicamento que tiene ventas asociadas.');
         }
 
         $medicine->delete();
 
         return redirect()
-            ->route('medicines.index')
+            ->route('medicamentos.index')
             ->with('success', 'Medicamento eliminado correctamente.');
     }
 
@@ -125,14 +165,24 @@ class MedicineController extends Controller
             ],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image_url' => ['nullable', 'url'],
             'price' => ['required', 'numeric', 'min:0', 'decimal:0,2'],
-            'stock' => ['required', 'integer', 'min:0'],
+            'stock' => [$medicine ? 'sometimes' : 'required', 'integer', 'min:0'],
             'minimum_stock' => ['required', 'integer', 'min:0'],
-            'expiration_date' => ['nullable', 'date'],
+            'expiration_date' => [$medicine ? 'sometimes' : 'nullable', 'date'],
             'requires_prescription' => ['boolean'],
             'active' => ['boolean'],
             'category_id' => ['required', Rule::exists('categories', 'id')->where(fn ($query) => $query->where('active', true))],
         ]);
+
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $path = $file->storeAs('medicines', time().'_'.Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)).'.'.$file->getClientOriginalExtension(), 'public');
+            $data['image_url'] = Storage::url($path);
+        } elseif ($request->has('image_url')) {
+            $data['image_url'] = $request->input('image_url') !== '' ? $request->input('image_url') : null;
+        }
 
         $data['requires_prescription'] = $request->boolean('requires_prescription');
         $data['active'] = $request->boolean('active', true);

@@ -1,59 +1,88 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <strong style="font-size: 2rem; color: #0f766e;">Farmacia Vital</strong><br>
+  <span>Sistema de gestión integral para farmacias</span>
 </p>
 
-## About Laravel
+## Descripción
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Farmacia Vital** es una aplicación web construida con **Laravel 12** que permite administrar el inventario de medicamentos por lotes, registrar clientes, gestionar ventas (punto de venta) y controlar el acceso por roles. Cuenta con un sitio público de marketing y un blog.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Características
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Panel de administración** con métricas de ventas del día (ingresos, ticket promedio) e indicadores de inventario.
+- **Inventario de medicamentos** por lotes con salidas **FEFO** (primero que expira, primero que sale), control de stock mínimo y caducidad, y carga de imágenes.
+- **Clientes** con historial de compras y bloqueo de borrado si tienen ventas.
+- **Ventas (POS)**: punto de venta rápido, búsqueda de medicamentos, carrito, métodos de pago, ticket imprimible y anulación con reintegración automática de stock.
+- **Roles**: `admin` y `cashier` (cajero), con navegación y permisos según el rol.
+- **Sitio público**: landing, características, precios, aliados, contacto, preguntas frecuentes y blog (Markdown).
+- **Autenticación** con verificación de correo (Laravel Breeze).
 
-## Learning Laravel
+## Requisitos
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- PHP >= 8.2
+- Composer
+- SQLite (por defecto) u otro motor soportado por Laravel
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Instalación
 
-## Laravel Sponsors
+```bash
+# 1. Instalar dependencias
+composer install
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+# 2. Configurar entorno
+copy .env.example .env        # Windows
+php artisan key:generate
 
-### Premium Partners
+# 3. Base de datos (SQLite por defecto)
+#    Asegúrate de que exista database/database.sqlite (tocar archivo vacío en Windows):
+type nul > database\database.sqlite
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# 4. Migrar y sembrar datos de demostración
+php artisan migrate:fresh --seed
 
-## Contributing
+# 5. Servidor local
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Credenciales de demostración
 
-## Code of Conduct
+| Rol                  | Correo                   | Contraseña |
+| -------------------- | ------------------------ | ---------- |
+| Administrador        | `elu@gmail.com`          | `elu123`   |
+| Administrador        | `admin@farmacia-vital.com` | `admin123` |
+| Farmacéutico vendedor | `edu@gmail.com`          | `edu123`   |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+> Cambia las credenciales de los usuarios demo antes de usar el sistema en producción.
 
-## Security Vulnerabilities
+## Roles y permisos
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Módulo                       | Admin | Cajero |
+| ---------------------------- | :---: | :----: |
+| Panel / dashboard            | ✓     | ✓      |
+| Ventas (registrar, listar)   | ✓     | ✓      |
+| Anular ventas                | ✓     | ✗      |
+| Inventario (medicamentos)    | ✓     | ✗      |
+| Clientes                     | ✓     | ✗      |
+| Categorías                   | ✓     | ✗      |
 
-## License
+## Rutas principales
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- `/` — sitio público (home, características, blog, contacto, etc.)
+- `/dashboard` — panel de administración
+- `/medicamentos` — inventario (solo admin)
+- `/clientes` — clientes (solo admin)
+- `/categorias` — categorías (solo admin)
+- `/ventas` — listado de ventas
+- `/ventas/nueva` — punto de venta
+
+## Pruebas
+
+```bash
+php artisan test
+```
+
+La suite cubre autenticación, roles, inventario FEFO, clientes, categorías y el flujo completo de ventas y anulación.
+
+## Stack
+
+Laravel 12 · Blade · Tailwind CSS · Alpine.js · SQLite · PHPUnit · Pint

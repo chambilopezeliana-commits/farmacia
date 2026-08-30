@@ -1,92 +1,257 @@
 <x-app-layout>
     <style>
-        .ops-page { --ops-ink: #123b55; --ops-muted: #63777c; --ops-paper: #f6f2e8; --ops-orange: #f2835d; --ops-lime: #d8e86e; --ops-cyan: #b9dfdf; min-height: calc(100vh - 9rem); background: radial-gradient(circle at 88% 4%, rgba(216,232,110,.34), transparent 23%), var(--ops-paper); color: var(--ops-ink); }
-        .ops-wrap { width: min(1180px, calc(100% - 48px)); margin: auto; padding: 34px 0 60px; }
-        .ops-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
-        .ops-kicker { margin: 0 0 7px; color: var(--ops-orange); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-        .ops-heading h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(32px, 4vw, 48px); font-weight: 700; line-height: 1; letter-spacing: 0; }
-        .ops-heading p { max-width: 370px; margin: 10px 0 0; color: var(--ops-muted); font-size: 14px; line-height: 1.5; }
-        .ops-button { display: inline-flex; align-items: center; gap: 9px; padding: 13px 18px; border-radius: 999px; color: white; background: var(--ops-ink); font-size: 13px; font-weight: 700; transition: transform .2s, background .2s; }
-        .ops-button:hover { color: white; background: #1e5872; transform: translateY(-2px); }
-        .ops-button svg { width: 16px; }
-        .ops-feature { position: relative; display: grid; grid-template-columns: 1.35fr .65fr; min-height: 205px; margin-bottom: 22px; overflow: hidden; border-radius: 20px; background: var(--ops-ink); box-shadow: 0 18px 35px rgba(18,59,85,.14); }
-        .ops-feature-copy { position: relative; z-index: 1; padding: 29px 32px; }
-        .ops-feature-copy small { color: var(--ops-lime); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-        .ops-feature-copy h3 { max-width: 480px; margin: 13px 0 8px; color: white; font-family: Georgia, serif; font-size: clamp(23px, 3vw, 34px); line-height: 1.08; }
-        .ops-feature-copy p { max-width: 440px; margin: 0; color: #c2d2d5; font-size: 13px; line-height: 1.5; }
-        .ops-reference { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; color: var(--ops-lime); font-size: 11px; font-weight: 700; text-decoration: underline; }
-        .ops-reference:hover { color: white; }
-        .ops-feature-art { position: relative; min-height: 205px; overflow: hidden; }
-        .ops-feature-art::before { content: ''; position: absolute; inset: -38px -55px -60px 22px; border: 1px solid rgba(216,232,110,.55); border-radius: 50%; box-shadow: 0 0 0 30px rgba(216,232,110,.07); }
-        .ops-feature-art img { position: absolute; right: 26px; bottom: -42px; width: 175px; height: 215px; object-fit: cover; border: 7px solid var(--ops-paper); border-radius: 48% 10% 48% 10%; transform: rotate(7deg); animation: ops-float 5s ease-in-out infinite; }
-        .ops-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 28px; }
-        .ops-metric { position: relative; overflow: hidden; min-height: 137px; padding: 19px; border: 1px solid rgba(18,59,85,.1); border-radius: 14px; background: rgba(255,255,255,.62); box-shadow: 0 7px 18px rgba(18,59,85,.05); }
-        .ops-metric::after { content: ''; position: absolute; right: -25px; bottom: -28px; width: 92px; height: 92px; border-radius: 50%; background: var(--metric-color); opacity: .32; }
-        .ops-metric:nth-child(1) { --metric-color: var(--ops-cyan); } .ops-metric:nth-child(2) { --metric-color: var(--ops-lime); } .ops-metric:nth-child(3) { --metric-color: #f6c778; } .ops-metric:nth-child(4) { --metric-color: #f3a18b; }
-        .ops-metric-label { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; color: var(--ops-muted); font-size: 12px; font-weight: 700; }
-        .ops-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--metric-color); box-shadow: 0 0 0 4px color-mix(in srgb, var(--metric-color) 35%, transparent); }
-        .ops-metric-value { position: relative; z-index: 1; display: block; margin-top: 24px; font-family: Georgia, serif; font-size: 38px; line-height: 1; }
-        .ops-metric-note { position: relative; z-index: 1; display: block; margin-top: 8px; color: var(--ops-muted); font-size: 11px; }
-        .ops-sales { overflow: hidden; border: 1px solid rgba(18,59,85,.1); border-radius: 16px; background: rgba(255,255,255,.75); box-shadow: 0 7px 18px rgba(18,59,85,.05); }
-        .ops-sales-head { display: flex; align-items: center; justify-content: space-between; padding: 19px 22px; border-bottom: 1px solid rgba(18,59,85,.1); }
-        .ops-sales-head h3 { margin: 0; font-family: Georgia, serif; font-size: 22px; letter-spacing: 0; }
-        .ops-sales-head span { color: var(--ops-orange); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-        .ops-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        .ops-table th { padding: 13px 22px; color: var(--ops-muted); background: rgba(185,223,223,.18); font-size: 10px; letter-spacing: .1em; text-align: left; text-transform: uppercase; }
-        .ops-table td { padding: 16px 22px; border-top: 1px solid rgba(18,59,85,.08); color: var(--ops-muted); }
-        .ops-table td:first-child { color: var(--ops-ink); font-weight: 700; } .ops-table td:last-child, .ops-table th:last-child { text-align: right; }
-        .ops-sale-number { display: inline-flex; align-items: center; gap: 8px; } .ops-sale-number::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--ops-orange); }
-        .ops-empty { padding: 28px 22px !important; text-align: center !important; }
-        @keyframes ops-float { 0%,100% { transform: rotate(7deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-9px); } }
-        @media (max-width: 800px) { .ops-wrap { width: min(100% - 32px, 620px); } .ops-heading { align-items: flex-start; flex-direction: column; } .ops-feature { grid-template-columns: 1fr; } .ops-feature-art { min-height: 125px; } .ops-feature-art img { right: 25px; bottom: -70px; width: 125px; height: 155px; } .ops-metrics { grid-template-columns: 1fr 1fr; } .ops-table th, .ops-table td { padding: 13px 12px; } }
-        @media (max-width: 480px) { .ops-metrics { gap: 9px; } .ops-metric { min-height: 122px; padding: 14px; } .ops-metric-value { margin-top: 18px; font-size: 32px; } .ops-table { min-width: 560px; } .ops-sales { overflow-x: auto; } }
+        .dash-page { --dash-bg0: #050e18; --dash-bg1: #0a1f31; --dash-lime: #d9f99d; --dash-mint: #34d399; --dash-cyan: #22d3ee; --dash-amber: #fbbf24; --dash-rose: #fb7185; --dash-muted: #8fa6b5; position: relative; min-height: calc(100vh - 4rem); overflow: hidden; background: radial-gradient(1200px 600px at 85% -5%, var(--dash-cyan), transparent 55%), radial-gradient(900px 500px at -10% 15%, var(--dash-mint), transparent 55%), linear-gradient(160deg, var(--dash-bg0), var(--dash-bg1) 60%, #071726); color: #e6f0f5; }
+        .dash-page::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px); background-size: 26px 26px; mask-image: radial-gradient(circle at 30% 20%, #000 0%, transparent 70%); pointer-events: none; }
+        .dash-blob { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: .45; animation: dash-drift 16s ease-in-out infinite; pointer-events: none; }
+        .dash-blob.b1 { width: 420px; height: 420px; top: -120px; right: -60px; background: var(--dash-cyan); }
+        .dash-blob.b2 { width: 360px; height: 360px; bottom: -110px; left: -80px; background: var(--dash-mint); animation-delay: -6s; }
+        .dash-blob.b3 { width: 220px; height: 220px; top: 25%; left: 38%; background: var(--dash-amber); opacity: .25; animation-delay: -10s; }
+        @keyframes dash-drift { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(34px,-26px) scale(1.08); } 66% { transform: translate(-22px,22px) scale(.95); } }
+        .dash-wrap { position: relative; z-index: 1; width: min(1180px, calc(100% - 48px)); margin: auto; padding: 34px 0 64px; }
+        .dash-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+        .dash-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--dash-cyan); font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+        .dash-kicker i { width: 8px; height: 8px; border-radius: 50%; background: var(--dash-mint); box-shadow: 0 0 12px var(--dash-mint); animation: dash-ping 2.4s ease-in-out infinite; }
+        @keyframes dash-ping { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .55; } }
+        .dash-top h2 { margin: 0; font-size: clamp(30px, 4.4vw, 52px); line-height: 1; letter-spacing: -.02em; }
+        .dash-grad { background: linear-gradient(92deg, #ffffff, var(--dash-lime) 45%, var(--dash-cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .dash-top p { max-width: 460px; margin: 9px 0 0; color: var(--dash-muted); font-size: 14px; line-height: 1.5; }
+        .dash-now { text-align: right; font-size: 12px; line-height: 1.7; color: var(--dash-muted); }
+        .dash-now strong { display: block; color: #e6f0f5; font-size: 15px; }
+        .dash-cta { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 999px; color: #04121d; background: linear-gradient(92deg, var(--dash-lime), var(--dash-mint)); font-size: 13px; font-weight: 800; box-shadow: 0 0 0 0 rgba(217,249,157,.5), 0 12px 28px rgba(52,211,153,.28); transition: transform .18s, box-shadow .18s; }
+        .dash-cta:hover { color: #04121d; transform: translateY(-2px); box-shadow: 0 0 0 6px rgba(217,249,157,.16), 0 16px 34px rgba(52,211,153,.4); }
+        .dash-cta svg { width: 16px; }
+        .dash-hero { position: relative; display: grid; grid-template-columns: 1.25fr .75fr; gap: 20px; margin-bottom: 22px; overflow: hidden; border-radius: 24px; background: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 22px 48px rgba(0,0,0,.35); backdrop-filter: blur(10px); }
+        .dash-hero-copy { position: relative; padding: 32px 34px; }
+        .dash-hero-copy small { color: var(--dash-amber); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+        .dash-hero-copy h3 { max-width: 540px; margin: 14px 0 10px; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.08; letter-spacing: -.01em; }
+        .dash-hero-copy h3 em { font-style: normal; color: var(--dash-lime); }
+        .dash-hero-copy p { max-width: 520px; margin: 0 0 20px; color: #b9cdd9; font-size: 14px; line-height: 1.55; }
+        .dash-hero-chips { display: flex; flex-wrap: wrap; gap: 9px; }
+        .dash-chip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; color: #cfe3ee; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); font-size: 12px; font-weight: 600; transition: transform .15s, border-color .15s, background .15s; }
+        .dash-chip:hover { transform: translateY(-2px); border-color: var(--dash-cyan); background: rgba(34,211,238,.12); }
+        .dash-chip svg { width: 13px; color: var(--dash-cyan); }
+        .dash-hero-art { position: relative; min-height: 260px; }
+        .dash-hero-art::before { content: ''; position: absolute; inset: 26px 26px 26px -30px; border: 1px dashed rgba(217,249,157,.4); border-radius: 50%; animation: dash-spin 28s linear infinite; }
+        @keyframes dash-spin { to { transform: rotate(360deg); } }
+        .dash-hero-art img { position: absolute; right: 24px; bottom: 0; width: 250px; height: 270px; object-fit: cover; border-radius: 38% 14% 38% 14%; border: 6px solid rgba(255,255,255,.14); box-shadow: 0 24px 44px rgba(0,0,0,.45); transform: rotate(4deg); animation: dash-float 6s ease-in-out infinite; }
+        @keyframes dash-float { 0%,100% { transform: rotate(4deg) translateY(0); } 50% { transform: rotate(1deg) translateY(-14px); } }
+        .dash-glass { overflow: hidden; border-radius: 18px; border: 1px solid rgba(255,255,255,.12); background: linear-gradient(150deg, rgba(255,255,255,.075), rgba(255,255,255,.02)); backdrop-filter: blur(9px); box-shadow: 0 14px 34px rgba(0,0,0,.28); }
+        .dash-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+        .dash-metric { position: relative; overflow: hidden; padding: 20px; border-radius: 18px; border: 1px solid rgba(255,255,255,.12); background: linear-gradient(150deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); box-shadow: 0 14px 30px rgba(0,0,0,.25); transition: transform .18s, border-color .18s; }
+        .dash-metric:hover { transform: translateY(-4px); border-color: var(--mc); }
+        .dash-metric-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; color: #04121d; background: linear-gradient(140deg, var(--mc), #ffffff); box-shadow: 0 8px 18px color-mix(in srgb, var(--mc) 45%, transparent); }
+        .dash-metric-icon svg { width: 20px; }
+        .dash-metric-label { display: block; margin-top: 14px; color: var(--dash-muted); font-size: 12px; font-weight: 700; }
+        .dash-metric-value { display: block; margin-top: 5px; font-size: 34px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+        .dash-metric-note { display: block; margin-top: 7px; color: var(--dash-muted); font-size: 11px; }
+        .dash-section-head { display: flex; align-items: center; justify-content: space-between; margin: 4px 2px 12px; }
+        .dash-section-head h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: .01em; }
+        .dash-section-head span { color: var(--dash-muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .dash-quick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 22px; }
+        .dash-quick a { display: flex; align-items: center; gap: 12px; padding: 15px 17px; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); background: linear-gradient(150deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); color: #dbe8f0; font-size: 13px; font-weight: 700; transition: transform .16s, border-color .16s, background .16s; }
+        .dash-quick a:hover { transform: translateY(-3px); border-color: var(--qc); background: rgba(255,255,255,.12); }
+        .dash-quick a svg { width: 17px; color: var(--qc); }
+        .dash-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .dash-table th { padding: 13px 20px; color: var(--dash-muted); font-size: 10px; letter-spacing: .1em; text-align: left; text-transform: uppercase; }
+        .dash-table td { padding: 16px 20px; border-top: 1px solid rgba(255,255,255,.08); color: #c6d8e3; }
+        .dash-table td:first-child { color: #f4fafc; font-weight: 700; } .dash-table td:last-child, .dash-table th:last-child { text-align: right; }
+        .dash-table a { color: var(--dash-lime); text-decoration: none; font-weight: 700; }
+        .dash-table a:hover { text-decoration: underline; }
+        .dash-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+        .dash-empty { padding: 30px 20px !important; text-align: center !important; color: var(--dash-muted) !important; }
+        .dash-reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+        .dash-reveal.is-in { opacity: 1; transform: translateY(0); }
+        @media (max-width: 900px) { .dash-top { flex-direction: column; align-items: flex-start; } .dash-now { text-align: left; } .dash-hero { grid-template-columns: 1fr; } .dash-hero-art { min-height: 150px; } .dash-hero-art img { right: 20px; width: 150px; height: 165px; } .dash-metrics { grid-template-columns: 1fr 1fr; } .dash-quick { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .dash-wrap { width: min(100% - 26px, 1180px); } .dash-metrics { gap: 10px; } .dash-metric { padding: 15px; } .dash-table { min-width: 540px; } }
     </style>
+
     <x-slot name="header">
         <div></div>
     </x-slot>
 
-    <div class="ops-page">
-        <div class="ops-wrap">
-            <div class="ops-heading">
-                <div><p class="ops-kicker">Farmacia Vital / Panel central</p><h2>{{ __('Resumen operativo') }}</h2><p>Una mirada clara a lo que sucede hoy en tu farmacia.</p></div>
-                <a href="{{ route('medicines.index') }}" class="ops-button">Ver inventario <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="dash-page">
+        <i class="dash-blob b1"></i>
+        <i class="dash-blob b2"></i>
+        <i class="dash-blob b3"></i>
+
+        <div class="dash-wrap" x-data="panelVivo()">
+            <div class="dash-top dash-reveal">
+                <div>
+                    <p class="dash-kicker"><i></i>{{ config('app.name') }} · Panel central</p>
+                    <h2><span class="dash-grad" x-text="`${greeting}, ${userName}!`"></span></h2>
+                    <p>{{ $isAdmin ? 'Una mirada clara a tus ventas y al estado de tu inventario. Todo bajo control desde un solo lugar.' : 'Registra ventas y consulta el pulso de tu jornada.' }}</p>
+                </div>
+                <div class="dash-now">
+                    <strong x-text="today"></strong>
+                    <span x-text="clock"></span>
+                </div>
             </div>
 
-            <section class="ops-feature" aria-label="Estado de la farmacia">
-                <div class="ops-feature-copy"><small>Control de inventario</small><h3>Cuida el inventario. El resto fluye.</h3><p>Revisa existencias, detecta alertas y toma decisiones con la información de tu farmacia en un solo lugar.</p><a class="ops-reference" href="https://cuenti.com/software-contable/software-para-droguerias-y-farmacias/control-de-inventario-en-farmacias/" target="_blank" rel="noopener noreferrer">Ver referencia sobre inventarios <span aria-hidden="true">&rarr;</span></a></div>
-                <div class="ops-feature-art"><img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=500&q=85" alt="Productos de farmacia organizados"></div>
+            <section class="dash-hero dash-reveal">
+                <div class="dash-hero-copy">
+                    <small>{{ $isAdmin ? 'Punto de venta' : 'Tu jornada' }}</small>
+                    <h3>Vende rápido. <em>El inventario se actualiza solo.</em></h3>
+                    <p>{{ $isAdmin ? 'Registra la venta, descuenta el stock con política FEFO y emite el recibo, todo en un solo lugar. Mientras tanto, el sistema vigila vencimientos y stock bajo por ti.' : 'Añade los productos, elige el cliente y registra. El stock se descuenta automáticamente.' }}</p>
+                    <div class="dash-hero-chips">
+                        <span class="dash-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Descuento FEFO automático</span>
+                        <span class="dash-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Control de vencimientos</span>
+                        <span class="dash-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Stock actualizado en tiempo real</span>
+                    </div>
+                </div>
+                <div class="dash-hero-art">
+                    <img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=600&q=85" alt="Medicamentos y farmacia">
+                </div>
             </section>
 
-            <div class="ops-metrics">
+            <div class="dash-metrics dash-reveal">
                 @foreach ([
-                    ['label' => 'Medicamentos', 'value' => $inventory['total']],
-                    ['label' => 'Activos', 'value' => $inventory['active']],
-                    ['label' => 'Stock bajo', 'value' => $inventory['low_stock']],
-                    ['label' => 'Caducados', 'value' => $inventory['expired']],
+                    ['label' => 'Ventas hoy', 'value' => $metrics['sales_today'], 'icon' => 'cart', 'color' => '#22d3ee'],
+                    ['label' => 'Ingresos hoy', 'value' => null, 'raw' => $metrics['revenue_today'], 'format' => 'currency', 'icon' => 'cash', 'color' => '#fbbf24'],
+                    ['label' => 'Ticket promedio', 'value' => null, 'raw' => $metrics['average_ticket'], 'format' => 'currency', 'icon' => 'ticket', 'color' => '#d9f99d'],
+                    ['label' => 'Medicamentos', 'value' => $metrics['total_medicines'], 'icon' => 'pill', 'color' => '#34d399'],
                 ] as $metric)
-                    <article class="ops-metric">
-                        <span class="ops-metric-label"><i class="ops-dot"></i>{{ __($metric['label']) }}</span>
-                        <strong class="ops-metric-value">{{ $metric['value'] }}</strong>
-                        <span class="ops-metric-note">Actualizado ahora</span>
+                    <article class="dash-metric" style="--mc: {{ $metric['color'] }}">
+                        <span class="dash-metric-icon">
+                            @if ($metric['icon'] === 'cart')
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                            @elseif ($metric['icon'] === 'cash')
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+                            @elseif ($metric['icon'] === 'ticket')
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H4a2 2 0 0 0-2 2v5a1 1 0 0 1 1 1 0 0 1 1 1v5a2 2 0 0 0 2 2h10"/><path d="M14 20l8-8-8-8v16z"/><path d="M11 20l8-8"/></svg>
+                            @else
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20h3"/><path d="M12 15v5"/><path d="M7 3h10l1 14a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4L7 3z"/><path d="M9.5 6h.01M14.5 6h.01"/></svg>
+                            @endif
+                        </span>
+                        <span class="dash-metric-label">{{ $metric['label'] }}</span>
+                        @if (!empty($metric['raw']))
+                            <strong class="dash-metric-value" data-count data-target="{{ $metric['raw'] }}" data-format="{{ $metric['format'] ?? '' }}">0</strong>
+                        @else
+                            <strong class="dash-metric-value" data-count data-target="{{ $metric['value'] }}" data-format="">0</strong>
+                        @endif
+                        <span class="dash-metric-note">{{ $metric['label'] === 'Medicamentos' ? 'En el catálogo activo' : 'Hoy' }}</span>
                     </article>
                 @endforeach
             </div>
 
-            <section class="ops-sales">
-                <div class="ops-sales-head"><h3>{{ __('Ventas recientes') }}</h3><span>Actividad reciente</span></div>
+            @if ($isAdmin)
+                <div class="dash-section-head dash-reveal">
+                    <h3>Accesos rápidos</h3>
+                    <span>Explora el módulo</span>
+                </div>
+                <div class="dash-quick dash-reveal">
+                    <a href="{{ route('inventario.index') }}" style="--qc: #22d3ee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8z"/><path d="M3.29 7 12 12l8.71-5"/><path d="M12 22V12"/></svg> Inventario</a>
+                    <a href="{{ route('inventario.entries.create') }}" style="--qc: #34d399"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.29 7 8.71 5 8.71-5"/><path d="M12 22V12"/></svg> Entrada</a>
+                    <a href="{{ route('inventario.movements') }}" style="--qc: #fbbf24"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg> Movimientos</a>
+                    <a href="{{ route('clientes.index') }}" style="--qc: #fb7185"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Clientes</a>
+                    <a href="{{ route('categorias.index') }}" style="--qc: #d9f99d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21V5a2 2 0 0 0-2-2H4"/><path d="M20 12H7"/><path d="M5 16.5 3 15"/></svg> Categorías</a>
+                </div>
+
+                <div class="dash-metrics dash-reveal" style="grid-template-columns: repeat(3, 1fr);">
+                    @foreach ([
+                        ['label' => 'Medicamentos activos', 'value' => $inventory['active'], 'color' => '#34d399'],
+                        ['label' => 'Stock bajo', 'value' => $inventory['low_stock'], 'color' => '#fbbf24'],
+                        ['label' => 'Caducados', 'value' => $inventory['expired'], 'color' => '#fb7185'],
+                    ] as $metric)
+                        <article class="dash-metric" style="--mc: {{ $metric['color'] }}">
+                            <span class="dash-metric-label" style="display:block">{{ $metric['label'] }}</span>
+                            <strong class="dash-metric-value" data-count data-target="{{ $metric['value'] }}" data-format="">0</strong>
+                            <span class="dash-metric-note">Inventario en tiempo real</span>
+                        </article>
+                    @endforeach
+                </div>
+            @endif
+
+            <section class="dash-glass dash-reveal">
+                <div class="dash-section-head" style="padding:0 20px; margin:18px 0;">
+                    <h3>Ventas recientes</h3>
+                    <a href="{{ route('ventas.index') }}" style="color: var(--dash-lime); font-size:12px; font-weight:700; text-decoration:none;">Ver historial →</a>
+                </div>
                 <div class="overflow-x-auto">
-                    <table class="ops-table">
-                        <thead><tr><th>{{ __('Venta') }}</th><th>{{ __('Cliente') }}</th><th>{{ __('Responsable') }}</th><th>{{ __('Total') }}</th></tr></thead>
+                    <table class="dash-table">
+                        <thead><tr><th>Venta</th><th>Cliente</th><th>Responsable</th><th>Estado</th><th>Total</th></tr></thead>
                         <tbody>
                             @forelse ($recentSales as $sale)
-                                <tr><td><span class="ops-sale-number">{{ $sale->sale_number }}</span></td><td>{{ $sale->customer_name ?: __('Mostrador') }}</td><td>{{ $sale->user?->name ?: __('Sistema') }}</td><td><strong>${{ number_format((float) $sale->total, 2) }}</strong></td></tr>
+                                <tr>
+                                    <td><a href="{{ route('ventas.show', $sale) }}">{{ $sale->sale_number }}</a></td>
+                                    <td>{{ $sale->customer_name ?: __('Mostrador') }}</td>
+                                    <td>{{ $sale->user?->name ?: __('Sistema') }}</td>
+                                    <td>
+                                        @if ($sale->status === 'completed')
+                                            <span class="dash-status" style="background:rgba(52,211,153,.14); color:#6ce7b5;">● {{ __('Completada') }}</span>
+                                        @else
+                                            <span class="dash-status" style="background:rgba(251,113,133,.14); color:#fba8b5;">● {{ __('Anulada') }}</span>
+                                        @endif
+                                    </td>
+                                    <td><strong style="color:#f4fafc;">{!! dbl_price($sale->total, 'text-xs font-normal text-slate-400') !!}</strong></td>
+                                </tr>
                             @empty
-                                <tr><td colspan="4" class="ops-empty">{{ __('Todavía no hay ventas registradas.') }}</td></tr>
+                                <tr><td colspan="5" class="dash-empty">{{ __('Todavía no hay ventas registradas.') }}</td></tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
             </section>
+
+            <div class="dash-now" style="margin-top:26px; text-align:center; font-size:12px;">
+                {{ $isAdmin ? 'Gestiona tu farmacia desde el panel: inventario, ventas y clientes en un solo lugar.' : 'Punto de venta listo. ¡Buena jornada!' }}
+            </div>
         </div>
     </div>
+
+    @push('scripts')
+        <script>
+            function panelVivo() {
+                return {
+                    userName: @json(auth()->user()->name),
+                    greeting: '',
+                    today: '',
+                    clock: '',
+                    init() {
+                        this.greeting = this.hourGreeting();
+                        this.tick();
+                        setInterval(() => this.tick(), 1000);
+
+                        const fmt = new Intl.DateTimeFormat('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                        this.today = this.cap(fmt.format(new Date()));
+
+                        const observer = new IntersectionObserver((entries) => {
+                            entries.forEach((entry) => {
+                                if (!entry.isIntersecting) return;
+                                entry.target.classList.add('is-in');
+                                observer.unobserve(entry.target);
+                            });
+                        }, { threshold: 0.08 });
+                        document.querySelectorAll('.dash-reveal').forEach((el) => observer.observe(el));
+
+                        document.querySelectorAll('[data-count]').forEach((el) => {
+                            const target = parseFloat(el.dataset.target);
+                            const currency = el.dataset.format === 'currency';
+                            const dur = 900;
+                            const t0 = performance.now();
+                            const step = (now) => {
+                                const p = Math.min((now - t0) / dur, 1);
+                                const eased = 1 - Math.pow(1 - p, 3);
+                                const value = target * eased;
+                                el.textContent = currency
+                                    ? 'Bs ' + value.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                                    : value.toLocaleString('es-BO', { maximumFractionDigits: 0 });
+                                if (p < 1) requestAnimationFrame(step);
+                            };
+                            requestAnimationFrame(step);
+                        });
+                    },
+                    hourGreeting() {
+                        const h = new Date().getHours();
+                        if (h < 12) return 'Buenos días';
+                        if (h < 19) return 'Buenas tardes';
+                        return 'Buenas noches';
+                    },
+                    cap(str) { return str.charAt(0).toUpperCase() + str.slice(1); },
+                    tick() {
+                        this.clock = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    },
+                };
+            }
+        </script>
+    @endpush
 </x-app-layout>

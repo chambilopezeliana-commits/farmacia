@@ -23,6 +23,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -45,7 +46,27 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => 'string',
         ];
+    }
+
+    public function isAdmin(): bool
+    {
+        return ($this->role ?? 'guest') === 'admin';
+    }
+
+    public function isCashier(): bool
+    {
+        return ($this->role ?? 'guest') === 'cashier';
+    }
+
+    public function roleLabel(): string
+    {
+        return match ($this->role ?? 'guest') {
+            'admin' => 'Administrador',
+            'cashier' => 'Farmacéutico vendedor',
+            default => 'Usuario',
+        };
     }
 
     public function sales(): HasMany

@@ -1,0 +1,6 @@
+<div class="grid gap-5">
+    <div><x-input-label for="name" :value="__('Nombre *')" /><x-text-input id="name" name="name" class="mt-1 block w-full" :value="old('name', $category?->name)" required autofocus /><x-input-error :messages="$errors->get('name')" class="mt-2" /></div>
+    <div><x-input-label for="description" :value="__('Descripción')" /><textarea id="description" name="description" rows="3" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('description', $category?->description) }}</textarea></div>
+    <label class="inline-flex items-center gap-2"><input type="checkbox" name="active" value="1" @checked(old('active', $category?->active ?? true)) class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"><span class="text-sm text-slate-700">{{ __('Categoría activa') }}</span></label>
+</div>
+<div class="mt-6 flex justify-end gap-3"><a href="{{ route('categorias.index') }}" class="rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">{{ __('Cancelar') }}</a><x-primary-button>{{ __('Guardar categoría') }}</x-primary-button></div>

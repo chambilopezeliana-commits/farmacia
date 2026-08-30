@@ -11,6 +11,7 @@ class Sale extends Model
     protected $fillable = [
         'sale_number',
         'user_id',
+        'customer_id',
         'customer_name',
         'payment_method',
         'status',
@@ -31,6 +32,16 @@ class Sale extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function cliente(): BelongsTo
+    {
+        return $this->belongsTo(Cliente::class, 'customer_id');
+    }
+
+    public function customer(): BelongsTo
+    {
+        return $this->cliente();
     }
 
     public function saleItems(): HasMany
