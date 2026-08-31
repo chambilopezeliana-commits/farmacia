@@ -23,8 +23,8 @@
             --lime: #d9f99d;
             --mint: #34d399;
             --sky: #22d3ee;
-            --cream: #e6f0f5;
-            --muted: #93a8b7;
+            --cream: #eef5f9;
+            --muted: #b3c6d3;
             --glass: linear-gradient(150deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
         }
         html { scroll-behavior: smooth; }
@@ -54,30 +54,30 @@
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
         /* --- Reasignación de colores claros heredados al tema oscuro --- */
-        .text-\[\#58727d\] { color: var(--muted); }
-        .text-\[\#123b55\] { color: var(--cream); }
-        .text-\[\#f2835d\] { color: var(--coral); }
-        .text-\[\#9fc4bd\], .text-\[\#9db8c0\], .text-\[\#c2d2d5\] { color: #b9cdd9; }
-        .hover\:text-\[\#f2835d\]:hover { color: var(--coral); }
-        .group:hover .group-hover\:text-\[\#f2835d\] { color: var(--coral); }
-        .hover\:border-\[\#f2835d\]:hover { border-color: var(--coral); }
-        .hover\:bg-\[\#f2835d\]:hover { background: var(--coral); }
-        .border-\[\#123b55\]\/10, .border-\[\#123b55\]\/20 { border-color: rgba(255,255,255,.08); }
-        .border-\[\#123b55\]\/15, .border-\[\#123b55\]\/25 { border-color: rgba(255,255,255,.14); }
-        .bg-\[\#fbfaf6\], .bg-\[\#f6f2e8\] { background: rgba(255,255,255,.04); }
-        .bg-\[\#b9dfdf\] { background: rgba(255,255,255,.05); }
-        .bg-\[\#b9dfdf\]\/30, .bg-\[\#b9dfdf\]\/40 { background: rgba(217,249,157,.10); }
-        .bg-\[\#b9dfdf\]\/60 { background: rgba(34,211,238,.22); }
-        .bg-\[\#d8eee4\] { background: rgba(52,211,153,.14); }
-        .bg-\[\#123b55\] { background: linear-gradient(150deg, #0d2b42, #123b55); }
-        .bg-\[\#123b55\]\/20 { background: rgba(34,211,238,.18); }
-        .from-\[\#123b55\] { --tw-gradient-from: #07203a; }
-        .to-\[\#1d5b6e\] { --tw-gradient-to: #062b3d; }
-        .shadow-\[\#123b55\], .shadow-\[\#123b55\]\/25 { box-shadow: 0 24px 50px rgba(3,10,16,.5); }
-        .ring-\[\#f2835d\], .focus-visible\:ring-\[\#f2835d\] { --tw-ring-color: rgba(34,211,238,.5); }
-        .bg-\[\#d8e86e\] { background: var(--lime); }
-        .text-\[\#d8e86e\] { color: var(--lime); }
-        .bg-\[\#0f2f42\] { background: #04101c; }
+        .text-\[\#58727d\] { color: var(--muted) !important; }
+        .text-\[\#123b55\] { color: var(--cream) !important; }
+        .text-\[\#f2835d\] { color: var(--coral) !important; }
+        .text-\[\#9fc4bd\], .text-\[\#9db8c0\], .text-\[\#c2d2d5\] { color: #b9cdd9 !important; }
+        .hover\:text-\[\#f2835d\]:hover { color: var(--coral) !important; }
+        .group:hover .group-hover\:text-\[\#f2835d\] { color: var(--coral) !important; }
+        .hover\:border-\[\#f2835d\]:hover { border-color: var(--coral) !important; }
+        .hover\:bg-\[\#f2835d\]:hover { background: var(--coral) !important; }
+        .border-\[\#123b55\]\/10, .border-\[\#123b55\]\/20 { border-color: rgba(255,255,255,.08) !important; }
+        .border-\[\#123b55\]\/15, .border-\[\#123b55\]\/25 { border-color: rgba(255,255,255,.14) !important; }
+        .bg-\[\#fbfaf6\], .bg-\[\#f6f2e8\] { background: rgba(255,255,255,.04) !important; }
+        .bg-\[\#b9dfdf\] { background: rgba(255,255,255,.05) !important; }
+        .bg-\[\#b9dfdf\]\/30, .bg-\[\#b9dfdf\]\/40 { background: rgba(217,249,157,.10) !important; }
+        .bg-\[\#b9dfdf\]\/60 { background: rgba(34,211,238,.22) !important; }
+        .bg-\[\#d8eee4\] { background: rgba(52,211,153,.14) !important; }
+        .bg-\[\#123b55\] { background: linear-gradient(150deg, #0d2b42, #123b55) !important; }
+        .bg-\[\#123b55\]\/20 { background: rgba(34,211,238,.18) !important; }
+        .from-\[\#123b55\] { --tw-gradient-from: #07203a !important; }
+        .to-\[\#1d5b6e\] { --tw-gradient-to: #062b3d !important; }
+        .shadow-\[\#123b55\], .shadow-\[\#123b55\]\/25 { box-shadow: 0 24px 50px rgba(3,10,16,.5) !important; }
+        .ring-\[\#f2835d\], .focus-visible\:ring-\[\#f2835d\] { --tw-ring-color: rgba(34,211,238,.5) !important; }
+        .bg-\[\#d8e86e\] { background: var(--lime) !important; }
+        .text-\[\#d8e86e\] { color: var(--lime) !important; }
+        .bg-\[\#0f2f42\] { background: #04101c !important; }
     </style>
 </head>
 <body class="antialiased">

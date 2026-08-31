@@ -31,7 +31,7 @@
                 <ul class="mt-5 space-y-3 text-[13px]">
                     <li><a href="{{ route('web.features') }}" class="hover:text-white">Funciones</a></li>
                     <li><a href="{{ route('web.pricing') }}" class="hover:text-white">Precios</a></li>
-                    <li><a href="{{ route('register') }}" class="hover:text-white">Probar gratis</a></li>
+                    <li><a href="{{ route('catalogo.index') }}" class="hover:text-white">Ver catálogo</a></li>
                     <li><a href="{{ route('web.contact') }}" class="hover:text-white">Agenda una demo</a></li>
                     <li><a href="{{ route('web.faqs') }}" class="hover:text-white">Preguntas frecuentes</a></li>
                     <li><a href="{{ route('blog.index') }}" class="hover:text-white">Blog</a></li>
@@ -50,9 +50,9 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><path d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-7.5A2.25 2.25 0 0 0 3 5.25v13.5A2.25 2.25 0 0 0 5.25 21h7.5A2.25 2.25 0 0 0 15.75 18.75V15m-9-3h12m0 0-3-3m3 3-3 3"/></svg>
                         <span>Entrar al panel de control</span>
                     </a>
-                    <a href="{{ route('register') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-4 py-3 text-[12px] font-semibold text-white ring-1 ring-white/20 transition-colors hover:bg-white/20">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
-                        <span>Crear una cuenta</span>
+                    <a href="{{ route('catalogo.index') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-4 py-3 text-[12px] font-semibold text-white ring-1 ring-white/20 transition-colors hover:bg-white/20">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path d="M2 12c0 4.97 4.03 9 9 9s9-4.03 9-9-4.03-9-9-9-9 4.03-9 9Z"/></svg>
+                        <span>Ver catálogo</span>
                     </a>
                 </div>
             </div>

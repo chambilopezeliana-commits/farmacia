@@ -49,7 +49,7 @@
                                         Facturado por {{ strtolower($plan['label']) }} · {{ config('site.currency') }} {{ number_format($plan['annual_price']) }}/año
                                     @endif
                                 </p>
-                                <a href="{{ route('register') }}" class="btn btn-coral mt-8">Activar ahora</a>
+                                <a href="{{ route('catalogo.index') }}" class="btn btn-coral mt-8">Activar ahora</a>
                             </div>
                             <div class="rounded-2xl bg-white/10 p-7 ring-1 ring-white/20 backdrop-blur">
                                 <h3 class="text-[11px] font-bold uppercase tracking-[.14em] text-[#d8e86e]">Características principales</h3>
@@ -140,7 +140,7 @@
         <div class="reveal relative overflow-hidden rounded-3xl bg-[#f2835d] px-8 py-14 text-center text-white">
             <h2 class="mx-auto max-w-2xl font-display text-[38px] font-bold leading-tight sm:text-[46px]">Empieza con solo {{ config('site.currency') }} 3,500 al año</h2>
             <p class="mx-auto mt-4 max-w-lg text-[15px] text-white/90">Sin sorpresas. Sin software anticuado. Sin intermediarios.</p>
-            <a href="{{ route('register') }}" class="btn btn-white mt-8">Probar Farmacia Vital ahora</a>
+            <a href="{{ route('catalogo.index') }}" class="btn btn-white mt-8">Explorar Farmacia Vital ahora</a>
         </div>
     </section>
 </x-layouts.marketing>

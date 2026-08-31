@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ContactController;
@@ -11,6 +12,7 @@ use App\Http\Controllers\MedicineController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SaleController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -37,6 +39,10 @@ Route::get('/software-para-farmacias-en-{region}', [MarketingController::class, 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{post}', [BlogController::class, 'show'])->name('blog.show');
 
+// Catálogo público de medicamentos (solo lectura, sin autenticación)
+Route::get('/catalogo', [CatalogController::class, 'index'])->name('catalogo.index');
+Route::get('/catalogo/{medicine}', [CatalogController::class, 'show'])->name('catalogo.show');
+
 /*
 |--------------------------------------------------------------------------
 | Área autenticada
@@ -47,8 +53,17 @@ Route::get('/dashboard', DashboardController::class)
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
-// Administración (inventario, clientes y categorías)
+// Accesos rápidos personalizados del dashboard
+Route::post('/dashboard/quick-access', [DashboardController::class, 'updateQuickAccess'])
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard.quick-access');
+
+// Administración (inventario, clientes, categorías y empleados)
 Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::resource('usuarios', UserController::class)
+        ->parameters(['usuarios' => 'user'])
+        ->except(['show']);
+
     Route::resource('medicamentos', MedicineController::class)
         ->parameters(['medicamentos' => 'medicine']);
     Route::resource('clientes', ClienteController::class)
@@ -83,6 +98,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.avatar');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 

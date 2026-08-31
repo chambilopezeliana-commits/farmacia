@@ -30,6 +30,9 @@
                         <x-nav-link :href="route('categorias.index')" :active="request()->routeIs('categorias.*')">
                             {{ __('Categorías') }}
                         </x-nav-link>
+                        <x-nav-link :href="route('usuarios.index')" :active="request()->routeIs('usuarios.*')">
+                            {{ __('Usuarios') }}
+                        </x-nav-link>
                     @endif
                 </div>
             </div>
@@ -38,10 +41,11 @@
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-slate-300 bg-transparent hover:text-white focus:outline-none transition ease-in-out duration-150">
-                            <div>
-                                <div>{{ Auth::user()->name }}</div>
-                                <div class="text-xs text-slate-500">{{ Auth::user()->roleLabel() }}</div>
+                        <button class="inline-flex items-center gap-3 px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-slate-300 bg-transparent hover:text-white focus:outline-none transition ease-in-out duration-150">
+                            <img src="{{ Auth::user()->avatar_url }}" alt="{{ Auth::user()->name }}" class="h-9 w-9 rounded-full border-2 border-[#34d399]/50 object-cover">
+                            <div class="text-left">
+                                <div class="text-slate-100">{{ Auth::user()->name }}</div>
+                                <div class="text-xs text-slate-400">{{ Auth::user()->roleLabel() }}</div>
                             </div>
 
                             <div class="ms-1">
@@ -110,15 +114,21 @@
                 <x-responsive-nav-link :href="route('categorias.index')" :active="request()->routeIs('categorias.*')">
                     {{ __('Categorías') }}
                 </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('usuarios.index')" :active="request()->routeIs('usuarios.*')">
+                    {{ __('Usuarios') }}
+                </x-responsive-nav-link>
             @endif
         </div>
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-white/10">
-            <div class="px-4">
-                <div class="font-medium text-base text-white">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-xs text-slate-400">{{ Auth::user()->roleLabel() }}</div>
-                <div class="font-medium text-sm text-slate-500">{{ Auth::user()->email }}</div>
+            <div class="px-4 flex items-center gap-3">
+                <img src="{{ Auth::user()->avatar_url }}" alt="{{ Auth::user()->name }}" class="h-10 w-10 rounded-full border-2 border-[#34d399]/50 object-cover">
+                <div>
+                    <div class="font-medium text-base text-slate-100">{{ Auth::user()->name }}</div>
+                    <div class="font-medium text-xs text-slate-400">{{ Auth::user()->roleLabel() }}</div>
+                    <div class="font-medium text-sm text-slate-500">{{ Auth::user()->email }}</div>
+                </div>
             </div>
 
             <div class="mt-3 space-y-1">

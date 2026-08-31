@@ -12,7 +12,7 @@
             <p class="mx-auto mt-6 max-w-lg text-[16px] leading-relaxed text-[#58727d]">
                 {{ config('site.brand') }} ayuda a las farmacias de {{ $region['name'] }} a facturar más rápido, cuidar su inventario y reducir pérdidas por vencimientos. Todo en la nube, con un precio justo y soporte real.
             </p>
-            <a href="{{ route('register') }}" class="btn btn-coral mt-8">Comenzar gratis en {{ $region['name'] }}</a>
+            <a href="{{ route('catalogo.index') }}" class="btn btn-coral mt-8">Ver catálogo en {{ $region['name'] }}</a>
         </div>
     </section>
 

@@ -28,6 +28,7 @@ return [
 
     'nav' => [
         ['label' => 'Inicio', 'route' => 'home'],
+        ['label' => 'Catálogo', 'route' => 'catalogo.index'],
         ['label' => 'Funciones', 'route' => 'web.features'],
         ['label' => 'Precios', 'route' => 'web.pricing'],
         ['label' => 'Nosotros', 'route' => 'web.about'],
@@ -248,7 +249,7 @@ return [
         ['pregunta' => '¿Cómo manejo los vencimientos?', 'respuesta' => 'Cada lote tiene fecha de caducidad. El sistema marca los medicamentos caducados y avisa los lotes próximos a vencer para darles salida primero.'],
         ['pregunta' => '¿El stock mínimo es configurable?', 'respuesta' => 'Sí. Cada medicamento tiene su stock mínimo; al alcanzarlo o bajarlo, aparece en la alerta de stock bajo del panel.'],
         ['pregunta' => '¿Puedo registrar clientes?', 'respuesta' => 'Sí. Cada venta puede asociarse a un cliente y verás el historial de compras de cada uno.'],
-        ['pregunta' => '¿Cómo empiezo a usarlo?', 'respuesta' => 'Crea tu cuenta gratis, inicia sesión y comienza: dale de alta tus medicamentos, categorías y clientes, y ya puedes registrar ventas y entradas.'],
+        ['pregunta' => '¿Cómo empiezo a usarlo?', 'respuesta' => 'Ingresa al catálogo, inicia sesión y comienza: dale de alta tus medicamentos, categorías y clientes, y ya puedes registrar ventas y entradas.'],
         ['pregunta' => '¿Sirve para farmacias minoristas y mayoristas?', 'respuesta' => 'Sí. Es una solución de gestión de farmacia que se adapta a punto de venta minorista y operación mayorista: inventario por lotes, entradas y salidas de mercancía.'],
         ['pregunta' => '¿Mis datos están seguros?', 'respuesta' => 'El acceso es por usuario y contraseña con roles, y la información de tu farmacia se guarda en tu propia base de datos local.'],
     ],

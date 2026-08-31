@@ -24,13 +24,13 @@
                 --ag-amber: #fbbf24;
                 --ag-rose: #fb7185;
                 --ag-indigo: #818cf8;
-                --ag-text: #e6f0f5;
-                --ag-muted: #93a8b7;
+                --ag-text: #eef5f9;
+                --ag-muted: #b3c6d3;
                 --ag-line: rgba(255, 255, 255, .12);
                 --ag-glass: linear-gradient(150deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
             }
 
-            body { background: linear-gradient(160deg, var(--ag-bg0), var(--ag-bg1) 60%, #071726); }
+            body { background: linear-gradient(160deg, var(--ag-bg0), var(--ag-bg1) 60%, #071726); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
 
             .ag-page {
                 position: relative;
@@ -56,12 +56,12 @@
             .ag-page .shadow { box-shadow: 0 10px 26px rgba(0, 0, 0, .3); }
             .ag-page .border-slate-200, .ag-page .border-slate-100, .ag-page .border-slate-300,
             .ag-page .divide-slate-200 > *, .ag-page .divide-slate-100 > * { border-color: var(--ag-line); }
-            .ag-page .text-slate-900 { color: #f4fafc; }
-            .ag-page .text-slate-800 { color: #dbe9f2; }
-            .ag-page .text-slate-700 { color: #c6d8e3; }
-            .ag-page .text-slate-600 { color: #a8becb; }
+            .ag-page .text-slate-900 { color: #f8fbfd; }
+            .ag-page .text-slate-800 { color: #e2ecf3; }
+            .ag-page .text-slate-700 { color: #d2e0e9; }
+            .ag-page .text-slate-600 { color: #bfd2dd; }
             .ag-page .text-slate-500, .ag-page .text-gray-500 { color: var(--ag-muted); }
-            .ag-page .text-slate-400 { color: #6f899a; }
+            .ag-page .text-slate-400 { color: #a9beca; }
             .ag-page .bg-slate-50, .ag-page .bg-slate-100 { background: rgba(255, 255, 255, .06); }
             .ag-page .hover\:bg-slate-50:hover { background: rgba(255, 255, 255, .05); }
             .ag-page .hover\:bg-slate-100:hover { background: rgba(255, 255, 255, .08); }
@@ -122,7 +122,7 @@
                 box-shadow: 0 0 0 3px rgba(34, 211, 238, .16);
                 background: rgba(255, 255, 255, .09);
             }
-            .ag-page input::placeholder, .ag-page textarea::placeholder { color: rgba(147, 168, 183, .7); }
+            .ag-page input::placeholder, .ag-page textarea::placeholder { color: rgba(176, 196, 209, .85); }
             .ag-page input[disabled] { opacity: .55; }
             .ag-page select option { background: #0b2337; color: #e6f0f5; }
             .ag-page .text-red-600, .ag-page .text-rose-600 { color: #f87171; }
@@ -133,7 +133,7 @@
 
             /* Encabezado de sección superior */
             .ag-header { border-bottom: 1px solid var(--ag-line); background: rgba(5, 14, 24, .6); backdrop-filter: blur(10px); }
-            .ag-header h2, .ag-header .text-slate-900 { color: #f4fafc; }
+            .ag-header h2, .ag-header .text-slate-900 { color: #f8fbfd; }
             .ag-header .text-indigo-600 { color: var(--ag-cyan); }
             .ag-header .text-slate-500, .ag-header .text-slate-600, .ag-header .text-slate-700 { color: var(--ag-muted); }
 
@@ -141,10 +141,10 @@
             .ag-page .rounded-full.bg-indigo-600 { background: linear-gradient(92deg, var(--ag-lime), var(--ag-mint)); color: #04121d; }
 
             /* Ajustes finos de formularios y texto */
-            .ag-page label, .ag-page .text-gray-700, .ag-page .text-slate-700 { color: #c6d8e3; }
-            .ag-page .text-gray-900, .ag-page .text-slate-900 { color: #f4fafc; }
+            .ag-page label, .ag-page .text-gray-700, .ag-page .text-slate-700 { color: #d2e0e9; }
+            .ag-page .text-gray-900, .ag-page .text-slate-900 { color: #f8fbfd; }
             .ag-page .text-gray-500, .ag-page .text-slate-500 { color: var(--ag-muted); }
-            .ag-page .text-slate-400 { color: rgba(147, 168, 183, .75); }
+            .ag-page .text-slate-400 { color: #a9beca; }
             .ag-page .border-indigo-200, .ag-page .border-emerald-200, .ag-page .border-amber-200, .ag-page .border-rose-200 { border-color: rgba(255, 255, 255, .10); }
             .ag-page .border-indigo-100 { border-color: rgba(34, 211, 238, .22); }
             .ag-page .bg-indigo-50 { background: rgba(34, 211, 238, .08); color: #b5e8ee; }

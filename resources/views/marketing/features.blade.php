@@ -9,9 +9,9 @@
         <div class="relative mx-auto flex max-w-7xl flex-wrap items-center gap-10 px-4 py-16 sm:px-6 lg:px-8">
             <div class="max-w-2xl">
                 <p class="eyebrow">Funciones</p>
-                <h1 class="mt-5 font-display text-[42px] font-bold leading-[1.05] sm:text-[54px]">Todo lo que tu farmacia necesita, en un solo sistema</h1>
-                <p class="mt-6 max-w-lg text-[16px] leading-relaxed text-[#58727d]">Desde la facturación hasta los reportes: descubre cómo cada función simplifica tu día a día.</p>
-                <a href="{{ route('register') }}" class="btn btn-coral mt-8">Probar las funciones gratis</a>
+                <h1 class="mt-5 font-display text-[42px] font-bold leading-[1.05] text-white sm:text-[54px]">Todo lo que tu farmacia necesita, en un solo sistema</h1>
+                <p class="mt-6 max-w-lg text-[16px] leading-relaxed text-slate-300">Desde la facturación hasta los reportes: descubre cómo cada función simplifica tu día a día.</p>
+                <a href="{{ route('catalogo.index') }}" class="btn btn-coral mt-8">Explorar el catálogo</a>
             </div>
             <div class="ml-auto hidden lg:block">
                 <div class="relative">
@@ -26,35 +26,35 @@
 
     <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <p class="eyebrow justify-center">Todo lo que necesitas</p>
-        <h2 class="mx-auto mt-4 max-w-xl text-center font-display text-[36px] font-bold leading-tight sm:text-[44px]">Una solución integral con todas las herramientas</h2>
+        <h2 class="mx-auto mt-4 max-w-xl text-center font-display text-[36px] font-bold leading-tight text-white sm:text-[44px]">Una solución integral con todas las herramientas</h2>
         <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             @foreach (config('site.features') as $feature)
                 <div class="card-soft reveal group rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                     <span class="grid h-11 w-11 place-items-center rounded-xl bg-[#d8eee4] text-[#04121d] transition-colors group-hover:bg-[#d8e86e]">
                         @include('marketing.partials.icon', ['icon' => $feature['icon'], 'class' => 'h-5 w-5'])
                     </span>
-                    <h3 class="mt-4 font-bold">{{ $feature['title'] }}</h3>
-                    <p class="mt-2 text-[13px] leading-relaxed text-[#58727d]">{{ $feature['description'] }}</p>
+                    <h3 class="mt-4 font-bold text-white">{{ $feature['title'] }}</h3>
+                    <p class="mt-2 text-[13px] leading-relaxed text-slate-300">{{ $feature['description'] }}</p>
                 </div>
             @endforeach
         </div>
     </section>
 
-    <section class="border-y border-[#123b55]/10 bg-[#fbfaf6]">
+    <section class="border-y border-white/10 bg-white/[0.04]">
         <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
             <div class="mx-auto max-w-2xl text-center">
                 <p class="eyebrow justify-center">Funciones principales</p>
-                <h2 class="mt-4 font-display text-[38px] font-bold leading-tight sm:text-[46px]">Impresiona a tus clientes, sorpréndete tú</h2>
+                <h2 class="mt-4 font-display text-[38px] font-bold leading-tight sm:text-[46px] text-white">Impresiona a tus clientes, sorpréndete tú</h2>
             </div>
             <div class="mx-auto mt-14 max-w-5xl" x-data="{ tab: 0 }">
                 <div class="flex flex-wrap justify-center gap-3">
                     @foreach (array_keys(config('site.core_features')) as $i => $label)
-                        <button @click="tab = {{ $i }}" :class="tab === {{ $i }} ? 'bg-gradient-to-r from-[#d9f99d] to-[#34d399] text-[#04121d] shadow-lg' : 'border border-white/15 bg-white/5 text-white hover:border-[#22d3ee]'" class="rounded-full px-5 py-2.5 text-[13px] font-bold uppercase tracking-wide transition-colors">
+                        <button @click="tab = {{ $i }}" :class="tab === {{ $i }} ? 'bg-gradient-to-r from-[#d9f99d] to-[#34d399] text-[#04121d] shadow-lg' : 'border border-white/25 bg-white/10 text-white hover:border-[#22d3ee] hover:bg-white/15'" class="rounded-full px-5 py-2.5 text-[13px] font-bold uppercase tracking-wide transition-colors">
                             {{ $label }}
                         </button>
                     @endforeach
                 </div>
-                <div class="mt-10 rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur sm:p-10">
+                <div class="mt-10 rounded-2xl border border-white/15 bg-white/[0.07] p-8 backdrop-blur sm:p-10">
                     @foreach (config('site.core_features') as $i => $items)
                         <div x-show="tab === {{ $i }}" x-cloak>
                             @php $half = (int) ceil(count($items) / 2); $columns = array_chunk($items, $half); @endphp
@@ -64,7 +64,7 @@
                                         @foreach ($column as $item)
                                             <li class="flex gap-4">
                                                 <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#d8eee4] text-[#04121d]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="m5 13 4 4L19 7"/></svg></span>
-                                                <div><p class="font-bold">{{ $item['title'] }}</p><p class="text-[13px] leading-relaxed text-[#58727d]">{{ $item['description'] }}</p></div>
+                                                <div><p class="font-bold text-white">{{ $item['title'] }}</p><p class="text-[13px] leading-relaxed text-slate-300">{{ $item['description'] }}</p></div>
                                             </li>
                                         @endforeach
                                     </ul>
@@ -85,7 +85,7 @@
                 </div>
                 <div class="flex flex-wrap gap-4">
                     <a href="{{ route('web.pricing') }}" class="btn btn-coral">Ver precios</a>
-                    <a href="{{ route('register') }}" class="btn btn-white">Comenzar gratis</a>
+                    <a href="{{ route('catalogo.index') }}" class="btn btn-white">Ver catálogo</a>
                 </div>
             </div>
         </div>

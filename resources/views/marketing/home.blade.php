@@ -17,7 +17,7 @@
                     Un sistema de gestión de farmacia: punto de venta ágil, inventario por lotes con política FEFO, medicamentos con vencimientos, clientes con historial y usuarios con roles.
                 </p>
                 <div class="mt-9 flex flex-wrap items-center gap-4">
-                    <a href="{{ route('register') }}" class="btn btn-coral">Comenzar gratis <span aria-hidden="true">&rarr;</span></a>
+                    <a href="{{ route('catalogo.index') }}" class="btn btn-coral">Ver catálogo <span aria-hidden="true">&rarr;</span></a>
                     <a href="#demo" class="btn btn-ghost">Ver cómo funciona</a>
                 </div>
                 <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -209,10 +209,10 @@
                 <div>
                     <p class="eyebrow text-[#d9f99d]">Todo en un solo panel</p>
                     <h2 class="mt-4 font-display text-[38px] font-bold leading-tight">Tu farmacia lista hoy, no mañana.</h2>
-                    <p class="mt-4 max-w-md text-[15px] text-[#b9cdd9]">Ventas, inventario por lotes, medicamentos, clientes y roles de acceso. Empieza gratis y configura tu panel en minutos.</p>
+                    <p class="mt-4 max-w-md text-[15px] text-[#b9cdd9]">Ventas, inventario por lotes, medicamentos, clientes y roles de acceso. Ingresa al catálogo y configura tu panel en minutos.</p>
                 </div>
                 <div class="flex flex-col gap-4">
-                    <a href="{{ route('register') }}" class="btn btn-coral">Comenzar gratis <span aria-hidden="true">&rarr;</span></a>
+                    <a href="{{ route('catalogo.index') }}" class="btn btn-coral">Ver catálogo <span aria-hidden="true">&rarr;</span></a>
                     <a href="{{ route('login') }}" class="btn btn-ghost">Ya tengo cuenta · Ingresar</a>
                 </div>
             </div>
@@ -311,7 +311,7 @@
             <div class="relative">
                 <h2 class="mx-auto max-w-2xl font-display text-[38px] font-bold leading-tight text-[#04121d] sm:text-[46px]">Dirige tu farmacia con confianza</h2>
                 <p class="mx-auto mt-4 max-w-lg text-[15px] text-[#12324b]">Únete a las farmacias que simplifican su operación, reducen errores y cuidan cada lote con nuestra plataforma todo-en-uno.</p>
-                <a href="{{ route('register') }}" class="btn mt-8 bg-[#04121d] text-white hover:bg-[#0a2a3f]">Comenzar prueba gratis <span aria-hidden="true">&rarr;</span></a>
+                <a href="{{ route('catalogo.index') }}" class="btn mt-8 bg-[#04121d] text-white hover:bg-[#0a2a3f]">Explorar catálogo <span aria-hidden="true">&rarr;</span></a>
             </div>
         </div>
     </section>

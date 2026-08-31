@@ -17,7 +17,7 @@
     </head>
     <body class="antialiased">
         <style>
-            :root { --navy0: #050e18; --navy1: #0a1f31; --orange: #f2835d; --lime: #d9f99d; --mint: #34d399; --cyan: #22d3ee; --muted: #93a8b7; --text: #e6f0f5; }
+            :root { --navy0: #050e18; --navy1: #0a1f31; --orange: #f2835d; --lime: #d9f99d; --mint: #34d399; --cyan: #22d3ee; --muted: #b3c6d3; --text: #eef5f9; }
             * { box-sizing: border-box; }
             body { margin: 0; color: var(--text); background: var(--navy0); font-family: 'DM Sans', sans-serif; }
             .login-page { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(420px, .95fr); min-height: 100vh; overflow: hidden; position: relative; background: radial-gradient(1200px 600px at 85% -5%, rgba(34,211,238,.16), transparent 55%), radial-gradient(900px 500px at -10% 18%, rgba(52,211,153,.16), transparent 55%), linear-gradient(160deg, var(--navy0), var(--navy1) 60%, #071726); }
@@ -31,7 +31,7 @@
             .art-copy small { color: var(--cyan); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
             .art-copy h1 { margin: 20px 0 18px; font-family: 'Playfair Display', serif; font-size: clamp(48px, 6vw, 82px); line-height: .98; letter-spacing: 0; }
             .art-copy h1 em { font-style: normal; background: linear-gradient(92deg, var(--lime), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-            .art-copy p { max-width: 400px; color: #b9cdd9; font-size: 16px; line-height: 1.65; }
+            .art-copy p { max-width: 400px; color: #cfdee8; font-size: 16px; line-height: 1.65; }
             .art-image { position: absolute; z-index: 1; right: 8%; bottom: 7%; width: 230px; height: 270px; overflow: hidden; border: 6px solid rgba(255,255,255,.14); border-radius: 52% 12% 52% 12%; transform: rotate(7deg); box-shadow: 0 24px 44px rgba(0,0,0,.45); animation: drift 6s ease-in-out infinite; }
             .art-image img { width: 100%; height: 100%; object-fit: cover; }
             .art-badge { position: absolute; z-index: 2; right: 30%; bottom: 16%; padding: 12px 15px; color: #04121d; background: linear-gradient(92deg, var(--lime), var(--mint)); border-radius: 12px; font-size: 11px; font-weight: 700; transform: rotate(-5deg); box-shadow: 0 10px 22px rgba(52,211,153,.3); animation: float 4s ease-in-out infinite; }
@@ -39,7 +39,7 @@
             .login-card { width: min(100%, 410px); padding: 38px 36px; border: 1px solid rgba(255,255,255,.12); border-radius: 22px; background: linear-gradient(150deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); backdrop-filter: blur(10px); box-shadow: 0 22px 50px rgba(0,0,0,.35); animation: rise .8s ease both .12s; }
             .login-card h2 { margin: 0 0 8px; font-family: 'Playfair Display', serif; font-size: 34px; letter-spacing: 0; }
             .login-card .lead { margin: 0 0 28px; color: var(--muted); font-size: 14px; }
-            .login-card label { display: block; margin-bottom: 8px; color: #dbe9f2; font-size: 12px; font-weight: 700; }
+            .login-card label { display: block; margin-bottom: 8px; color: #e4eef5; font-size: 12px; font-weight: 700; }
             .login-card input[type=text], .login-card input[type=password] { width: 100%; padding: 14px 15px; border: 1px solid rgba(255,255,255,.16); border-radius: 11px; outline: none; background: rgba(255,255,255,.06); color: var(--text); font: inherit; transition: border-color .2s, box-shadow .2s; }
             .login-card input:focus { border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(34,211,238,.16); background: rgba(255,255,255,.09); }
             .login-card .field { margin-top: 18px; }

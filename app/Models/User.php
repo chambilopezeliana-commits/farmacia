@@ -24,6 +24,9 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'avatar',
+        'quick_access',
+        'quick_login',
     ];
 
     /**
@@ -47,6 +50,8 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'role' => 'string',
+            'quick_access' => 'array',
+            'quick_login' => 'boolean',
         ];
     }
 
@@ -69,8 +74,24 @@ class User extends Authenticatable
         };
     }
 
+    public function getAvatarUrlAttribute(): string
+    {
+        if (! empty($this->avatar)) {
+            return $this->avatar;
+        }
+
+        $initial = strtoupper(mb_substr(trim($this->name), 0, 1) ?: 'U');
+
+        return 'https://ui-avatars.com/api/?name='.urlencode($this->name).'&background=34d399&color=04121d&bold=true&size=128';
+    }
+
     public function sales(): HasMany
     {
         return $this->hasMany(Sale::class);
+    }
+
+    public function hasQuickAccess(string $key): bool
+    {
+        return in_array($key, $this->quick_access ?? [], true);
     }
 }

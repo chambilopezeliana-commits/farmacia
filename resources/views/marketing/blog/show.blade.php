@@ -55,9 +55,9 @@
 
     <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div class="reveal rounded-3xl bg-[#123b55] px-8 py-12 text-center text-white">
-            <h2 class="font-display text-[32px] font-bold leading-tight">Prueba {{ config('site.brand') }} gratis</h2>
+            <h2 class="font-display text-[32px] font-bold leading-tight">Explora el catálogo de {{ config('site.brand') }}</h2>
             <p class="mx-auto mt-3 max-w-md text-[15px] text-[#c2d2d5]">Lleva lo que acabas de aprender a tu farmacia.</p>
-            <a href="{{ route('register') }}" class="btn btn-coral mt-8">Comenzar ahora</a>
+            <a href="{{ route('catalogo.index') }}" class="btn btn-coral mt-8">Ver catálogo</a>
         </div>
     </section>
 </x-layouts.marketing>

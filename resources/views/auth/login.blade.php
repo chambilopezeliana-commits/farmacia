@@ -42,20 +42,16 @@
             </button>
         </div>
     </form>
-    <div class="quick-users">
-        <p>Cambiar de usuario · acceso rápido</p>
-        <form method="POST" action="{{ route('login') }}">
-            @csrf
-            <input type="hidden" name="email" value="elu@gmail.com">
-            <input type="hidden" name="password" value="elu123">
-            <button type="submit"><b>Entrar como Administrador</b><small>elu@gmail.com · acceso total</small></button>
-        </form>
-        <form method="POST" action="{{ route('login') }}">
-            @csrf
-            <input type="hidden" name="email" value="edu@gmail.com">
-            <input type="hidden" name="password" value="edu123">
-            <button type="submit"><b>Entrar como Vendedor</b><small>edu@gmail.com · panel y ventas</small></button>
-        </form>
-    </div>
+    @php($quickUsers = \App\Models\User::query()->where('quick_login', true)->orderBy('name')->get())
+    @if ($quickUsers->count() > 0)
+        <div class="quick-users">
+            <p>Cambiar de usuario · acceso rápido</p>
+            @foreach ($quickUsers as $u)
+                <button type="button" onclick="document.getElementById('email').value='{{ $u->email }}'; document.getElementById('password').focus();">
+                    <b>{{ $u->roleLabel() }}</b><small>{{ $u->email }} · rellena tu contraseña</small>
+                </button>
+            @endforeach
+        </div>
+    @endif
     <a class="login-back" href="{{ url('/') }}">&larr; Volver a la portada</a>
 </x-guest-layout>

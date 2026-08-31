@@ -18,7 +18,7 @@
             @auth
                 <a href="{{ route('dashboard') }}" class="btn btn-coral !px-5 !py-2.5 text-[13px]">Mi negocio <span aria-hidden="true">&rarr;</span></a>
             @else
-                <a href="{{ route('register') }}" class="btn btn-coral !px-5 !py-2.5 text-[13px]">Probar gratis</a>
+                <a href="{{ route('catalogo.index') }}" class="btn btn-coral !px-5 !py-2.5 text-[13px]">Ver catálogo</a>
             @endauth
         </div>
 
@@ -36,7 +36,7 @@
         </nav>
         <div class="mt-3 flex gap-3 border-t border-white/10 pt-4">
             <a href="{{ route('login') }}" class="btn btn-ghost flex-1 !py-2.5 text-[13px]">Ingresar</a>
-            <a href="{{ route('register') }}" class="btn btn-coral flex-1 !py-2.5 text-[13px]">Probar gratis</a>
+            <a href="{{ route('catalogo.index') }}" class="btn btn-coral flex-1 !py-2.5 text-[13px]">Ver catálogo</a>
         </div>
     </div>
 </header>

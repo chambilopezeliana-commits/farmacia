@@ -31,7 +31,7 @@
             <p class="mx-auto mt-3 max-w-md text-[15px] text-[#c2d2d5]">Estamos aquí para ayudarte. Escríbenos y te respondemos lo antes posible.</p>
             <div class="mt-8 flex flex-wrap justify-center gap-4">
                 <a href="{{ route('web.contact') }}" class="btn btn-coral">Contáctanos</a>
-                <a href="{{ route('register') }}" class="btn btn-white">Comenzar gratis</a>
+                <a href="{{ route('catalogo.index') }}" class="btn btn-white">Ver catálogo</a>
             </div>
         </div>
     </section>

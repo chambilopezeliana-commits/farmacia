@@ -75,7 +75,7 @@
             <p class="mx-auto mt-4 max-w-md text-[#58727d]">Cuéntanos sobre tu farmacia y te mostramos cómo podemos ayudarte.</p>
             <div class="mt-8 flex flex-wrap justify-center gap-4">
                 <a href="{{ route('web.contact') }}" class="btn btn-coral">Contáctanos</a>
-                <a href="{{ route('register') }}" class="btn btn-ink">Comenzar gratis</a>
+                <a href="{{ route('catalogo.index') }}" class="btn btn-ink">Ver catálogo</a>
             </div>
         </div>
     </section>

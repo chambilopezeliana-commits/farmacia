@@ -1,6 +1,6 @@
 <x-app-layout>
     <style>
-        .dash-page { --dash-bg0: #050e18; --dash-bg1: #0a1f31; --dash-lime: #d9f99d; --dash-mint: #34d399; --dash-cyan: #22d3ee; --dash-amber: #fbbf24; --dash-rose: #fb7185; --dash-muted: #8fa6b5; position: relative; min-height: calc(100vh - 4rem); overflow: hidden; background: radial-gradient(1200px 600px at 85% -5%, var(--dash-cyan), transparent 55%), radial-gradient(900px 500px at -10% 15%, var(--dash-mint), transparent 55%), linear-gradient(160deg, var(--dash-bg0), var(--dash-bg1) 60%, #071726); color: #e6f0f5; }
+        .dash-page { --dash-bg0: #050e18; --dash-bg1: #0a1f31; --dash-lime: #d9f99d; --dash-mint: #34d399; --dash-cyan: #22d3ee; --dash-amber: #fbbf24; --dash-rose: #fb7185; --dash-muted: #b3c6d3; position: relative; min-height: calc(100vh - 4rem); overflow: hidden; background: radial-gradient(1200px 600px at 85% -5%, var(--dash-cyan), transparent 55%), radial-gradient(900px 500px at -10% 15%, var(--dash-mint), transparent 55%), linear-gradient(160deg, var(--dash-bg0), var(--dash-bg1) 60%, #071726); color: #edf5f9; }
         .dash-page::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px); background-size: 26px 26px; mask-image: radial-gradient(circle at 30% 20%, #000 0%, transparent 70%); pointer-events: none; }
         .dash-blob { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: .45; animation: dash-drift 16s ease-in-out infinite; pointer-events: none; }
         .dash-blob.b1 { width: 420px; height: 420px; top: -120px; right: -60px; background: var(--dash-cyan); }
@@ -16,7 +16,7 @@
         .dash-grad { background: linear-gradient(92deg, #ffffff, var(--dash-lime) 45%, var(--dash-cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
         .dash-top p { max-width: 460px; margin: 9px 0 0; color: var(--dash-muted); font-size: 14px; line-height: 1.5; }
         .dash-now { text-align: right; font-size: 12px; line-height: 1.7; color: var(--dash-muted); }
-        .dash-now strong { display: block; color: #e6f0f5; font-size: 15px; }
+        .dash-now strong { display: block; color: #f4fafc; font-size: 15px; }
         .dash-cta { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 999px; color: #04121d; background: linear-gradient(92deg, var(--dash-lime), var(--dash-mint)); font-size: 13px; font-weight: 800; box-shadow: 0 0 0 0 rgba(217,249,157,.5), 0 12px 28px rgba(52,211,153,.28); transition: transform .18s, box-shadow .18s; }
         .dash-cta:hover { color: #04121d; transform: translateY(-2px); box-shadow: 0 0 0 6px rgba(217,249,157,.16), 0 16px 34px rgba(52,211,153,.4); }
         .dash-cta svg { width: 16px; }
@@ -25,7 +25,7 @@
         .dash-hero-copy small { color: var(--dash-amber); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
         .dash-hero-copy h3 { max-width: 540px; margin: 14px 0 10px; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.08; letter-spacing: -.01em; }
         .dash-hero-copy h3 em { font-style: normal; color: var(--dash-lime); }
-        .dash-hero-copy p { max-width: 520px; margin: 0 0 20px; color: #b9cdd9; font-size: 14px; line-height: 1.55; }
+        .dash-hero-copy p { max-width: 520px; margin: 0 0 20px; color: #cfdee8; font-size: 14px; line-height: 1.55; }
         .dash-hero-chips { display: flex; flex-wrap: wrap; gap: 9px; }
         .dash-chip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; color: #cfe3ee; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); font-size: 12px; font-weight: 600; transition: transform .15s, border-color .15s, background .15s; }
         .dash-chip:hover { transform: translateY(-2px); border-color: var(--dash-cyan); background: rgba(34,211,238,.12); }
@@ -47,14 +47,14 @@
         .dash-section-head { display: flex; align-items: center; justify-content: space-between; margin: 4px 2px 12px; }
         .dash-section-head h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: .01em; }
         .dash-section-head span { color: var(--dash-muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-        .dash-quick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 22px; }
-        .dash-quick a { display: flex; align-items: center; gap: 12px; padding: 15px 17px; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); background: linear-gradient(150deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); color: #dbe8f0; font-size: 13px; font-weight: 700; transition: transform .16s, border-color .16s, background .16s; }
+        .dash-quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 22px; }
+        .dash-quick a { display: flex; align-items: center; gap: 12px; padding: 15px 17px; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); background: linear-gradient(150deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); color: #e8f1f6; font-size: 13px; font-weight: 700; transition: transform .16s, border-color .16s, background .16s; }
         .dash-quick a:hover { transform: translateY(-3px); border-color: var(--qc); background: rgba(255,255,255,.12); }
         .dash-quick a svg { width: 17px; color: var(--qc); }
         .dash-table { width: 100%; border-collapse: collapse; font-size: 13px; }
         .dash-table th { padding: 13px 20px; color: var(--dash-muted); font-size: 10px; letter-spacing: .1em; text-align: left; text-transform: uppercase; }
-        .dash-table td { padding: 16px 20px; border-top: 1px solid rgba(255,255,255,.08); color: #c6d8e3; }
-        .dash-table td:first-child { color: #f4fafc; font-weight: 700; } .dash-table td:last-child, .dash-table th:last-child { text-align: right; }
+        .dash-table td { padding: 16px 20px; border-top: 1px solid rgba(255,255,255,.08); color: #d2e0e9; }
+        .dash-table td:first-child { color: #f8fbfd; font-weight: 700; } .dash-table td:last-child, .dash-table th:last-child { text-align: right; }
         .dash-table a { color: var(--dash-lime); text-decoration: none; font-weight: 700; }
         .dash-table a:hover { text-decoration: underline; }
         .dash-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
@@ -63,6 +63,7 @@
         .dash-reveal.is-in { opacity: 1; transform: translateY(0); }
         @media (max-width: 900px) { .dash-top { flex-direction: column; align-items: flex-start; } .dash-now { text-align: left; } .dash-hero { grid-template-columns: 1fr; } .dash-hero-art { min-height: 150px; } .dash-hero-art img { right: 20px; width: 150px; height: 165px; } .dash-metrics { grid-template-columns: 1fr 1fr; } .dash-quick { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 480px) { .dash-wrap { width: min(100% - 26px, 1180px); } .dash-metrics { gap: 10px; } .dash-metric { padding: 15px; } .dash-table { min-width: 540px; } }
+        [x-cloak] { display: none !important; }
     </style>
 
     <x-slot name="header">
@@ -134,16 +135,52 @@
             </div>
 
             @if ($isAdmin)
-                <div class="dash-section-head dash-reveal">
-                    <h3>Accesos rápidos</h3>
-                    <span>Explora el módulo</span>
-                </div>
-                <div class="dash-quick dash-reveal">
-                    <a href="{{ route('inventario.index') }}" style="--qc: #22d3ee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8z"/><path d="M3.29 7 12 12l8.71-5"/><path d="M12 22V12"/></svg> Inventario</a>
-                    <a href="{{ route('inventario.entries.create') }}" style="--qc: #34d399"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.29 7 8.71 5 8.71-5"/><path d="M12 22V12"/></svg> Entrada</a>
-                    <a href="{{ route('inventario.movements') }}" style="--qc: #fbbf24"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg> Movimientos</a>
-                    <a href="{{ route('clientes.index') }}" style="--qc: #fb7185"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Clientes</a>
-                    <a href="{{ route('categorias.index') }}" style="--qc: #d9f99d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21V5a2 2 0 0 0-2-2H4"/><path d="M20 12H7"/><path d="M5 16.5 3 15"/></svg> Categorías</a>
+                <div x-data="{ editing: false }" class="dash-reveal">
+                    <div class="dash-section-head">
+                        <h3>Accesos rápidos</h3>
+                        <button type="button" @click="editing = !editing" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold transition" :class="editing ? 'bg-white text-slate-900' : 'bg-white/10 text-[#d9f99d] hover:bg-white/20'" style="cursor:pointer">
+                            <svg x-show="!editing" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                            <svg x-show="editing" x-cloak class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                            <span x-text="editing ? 'Cancelar' : 'Personalizar'"></span>
+                        </button>
+                    </div>
+
+                    {{-- Atajos activos --}}
+                    @if (count($quickAccess) > 0)
+                        <div class="dash-quick">
+                            @foreach ($quickAccess as $item)
+                                <a href="{{ route($item['route']) }}" style="--qc: {{ $item['color'] }}">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{!! $item['svg'] !!}</svg>
+                                    {{ $item['label'] }}
+                                </a>
+                            @endforeach
+                        </div>
+                    @else
+                        <p class="m-0" style="color:var(--dash-muted); font-size:14px">Aún no tienes accesos rápidos. Pulsa «Personalizar» para añadir los que más uses.</p>
+                    @endif
+
+                    {{-- Panel de edición --}}
+                    <form method="POST" action="{{ route('dashboard.quick-access') }}" x-show="editing" x-cloak x-transition class="mt-4 rounded-2xl border" style="border-color:rgba(255,255,255,.14); background:rgba(255,255,255,.05); backdrop-filter:blur(8px); padding:20px">
+                        @csrf
+                        <p class="mb-3 text-xs font-bold uppercase tracking-wider" style="color:var(--dash-muted)">Selecciona los módulos que quieres ver</p>
+                        <div class="grid gap-2 sm:grid-cols-2">
+                            @foreach ($catalog as $key => $item)
+                                <label class="flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-sm font-medium transition hover:bg-white/5" style="border-color:rgba(255,255,255,.14); color:#e6f0f5">
+                                    <input type="checkbox" name="quick_access[]" value="{{ $key }}" @checked(in_array($key, $activeKeys, true)) class="h-4 w-4 rounded border-white/30 bg-transparent accent-[#34d399]">
+                                    <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg" style="color:{{ $item['color'] }}; background:color-mix(in srgb, {{ $item['color'] }} 18%, transparent)">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{!! $item['svg'] !!}</svg>
+                                    </span>
+                                    {{ $item['label'] }}
+                                </label>
+                            @endforeach
+                        </div>
+                        <div class="mt-4 flex items-center gap-3">
+                            <button type="submit" class="rounded-full px-5 py-2 text-xs font-extrabold" style="background:linear-gradient(92deg, var(--dash-lime), var(--dash-mint)); color:#04121d">Guardar accesos</button>
+                            @if (session('status') === 'quick-access-updated')
+                                <span class="text-xs font-semibold" style="color:var(--dash-mint)">¡Cambios guardados!</span>
+                            @endif
+                        </div>
+                    </form>
                 </div>
 
                 <div class="dash-metrics dash-reveal" style="grid-template-columns: repeat(3, 1fr);">
@@ -241,7 +278,7 @@
                         });
                     },
                     hourGreeting() {
-                        const h = new Date().getHours();
+                        const h = parseInt(new Date().toLocaleTimeString('es-MX', { hour: '2-digit', hour12: false }), 10);
                         if (h < 12) return 'Buenos días';
                         if (h < 19) return 'Buenas tardes';
                         return 'Buenas noches';
